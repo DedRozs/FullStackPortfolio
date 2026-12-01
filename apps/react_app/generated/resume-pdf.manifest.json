@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-08-19T15:12:26+00:00",
-  "pdf_bytes": 74880,
-  "pdf_sha256": "c90652d700ae08f0ebbbe6d8b3b994bae80e0d487bc30599cf744878c466bbe1",
-  "source_sha256": "cd8f1c4c40b0cea4141321cc588dd72701702bd44de5d64084b1366b4560c42d",
+  "generated_at": "2026-12-01T17:16:37+00:00",
+  "pdf_bytes": 79048,
+  "pdf_sha256": "554b066eea79b4aa4b9711f06fc9dcd6d0bd3be8f484acb577f90477288d6ffb",
+  "source_sha256": "b54ccb65a0bdd7f6529068f94d2b9e15d8d69e61fb19727d8100cd04db274d0a",
   "template": "react_app/resume_pdf.html"
 }

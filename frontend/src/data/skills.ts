@@ -23,11 +23,23 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
   },
   {
     area: 'Cloud & Delivery',
-    skills: ['Google Cloud', 'AWS', 'Docker', 'CI/CD', 'GitHub Actions'],
+    skills: ['AWS', 'Kubernetes', 'Argo CD', 'Tekton', 'Google Cloud', 'Docker', 'CI/CD', 'GitHub Actions'],
   },
   {
-    area: 'AI Integration',
-    skills: ['Anthropic API', 'OpenAI API', 'Embeddings & retrieval'],
+    area: 'AI Engineering',
+    skills: [
+      'Anthropic Claude API',
+      'Agents with tool use and human approval',
+      'Prompt caching',
+      'LLM cost controls',
+      'Evaluation sets',
+      'OpenAI API',
+      'Embeddings & retrieval',
+    ],
+  },
+  {
+    area: 'Integrations',
+    skills: ['Square payments', 'Slack', 'Gmail API', 'SendGrid', 'Salesforce API'],
   },
   {
     area: 'Leadership',

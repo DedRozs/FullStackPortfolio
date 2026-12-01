@@ -20,10 +20,12 @@ const EXPERIENCE = [
     org: 'Sports Thread',
     period: 'Jan 2026 – Present',
     bullets: [
-      'Own architecture, scalability and security across the platform, and set technical direction for all engineering work.',
+      'Built SID, a production AI operations agent on the Anthropic Claude API that staff use from the support tool and Slack: answers questions from live data through verified queries, and drafts data changes as change sets a second person approves before they apply, with undo, rate limits and per-request cost tracking (144 of 144 commits; 1,000+ tests).',
+      'Replacing the CRM-based support desk: imported case history, Gmail push intake, SendGrid replies written back during cutover, and AI reply drafts grounded in help-center content, capped at $0.50 each and tuned on staff ratings.',
+      'Designed the partner platform API: service-account JWTs, per-credential route limits, a gateway that checks object IDs in request bodies, not just paths, and a partner docs portal (565 tests).',
+      'Built team registration payments for a partner launch: fees, refunds, and payment plans with autopay installments (97 tests).',
       'Provide engineering oversight of the outsourced vendor team maintaining the core platform: audited their codebase and produced a cost-engineering assessment that sized each remediation and reclassified a misdiagnosed infrastructure issue.',
       'Authored a technical proposal analysing four independent authentication systems across roughly 350 routes; accepted and implemented.',
-      'Remain the highest-output individual contributor on the team - authored commit volume has increased every year since 2022, with 2026 the highest to date.',
     ],
   },
   {
@@ -58,6 +60,20 @@ const EXPERIENCE = [
 
 const SYSTEMS = [
   {
+    name: 'SID: AI Operations Agent',
+    scope: 'Sole author · 144 of 144 commits · live since Oct 2026',
+    summary:
+      'Staff ask questions and request changes from the support tool or Slack. Reads go through verified queries; writes become change sets that a second person approves, apply as one unit, and can be undone. Cost tracked per request; daily audits flag schedule conflicts and roster problems.',
+    stack: 'Python · Django · Claude API · Slack · MySQL',
+  },
+  {
+    name: 'AI-Assisted Support Platform',
+    scope: 'Sole author · replacing the CRM-based support desk · phase 1 live Nov 2026',
+    summary:
+      "Case inbox built on a local copy of the old system's history, with Gmail push intake and SendGrid replies written back during the cutover. Reply drafts are grounded in help-center content and a rules playbook, capped per draft, and staff ratings feed the rules.",
+    stack: 'Django · Claude API · Gmail API · SendGrid',
+  },
+  {
     name: 'Age Verification & Compliance Platform',
     scope: 'Sole architect · 90% of 433 commits · 3.5 years',
     summary:
@@ -75,7 +91,7 @@ const SYSTEMS = [
     name: 'Multi-Tenant Recruiting CRM (backend)',
     scope: 'Backend architect · 88% of 156 commits · 600+ tenants',
     summary:
-      'Collaborative boards with realtime updates streamed to every connected teammate. Tenant isolation enforced at the query layer: every endpoint scopes through the ownership chain rather than trusting a request parameter, and every viewset defaults to an empty queryset so a missing scope leaks nothing.',
+      'Collaborative boards with realtime updates for every teammate. Tenant isolation at the query layer: endpoints scope through the ownership chain, never a request parameter, and every viewset defaults to an empty queryset so a missing scope leaks nothing.',
     stack: 'Django · Channels · Redis · ASGI · WebSockets',
   },
   {
@@ -88,6 +104,7 @@ const SYSTEMS = [
 ]
 
 const CREDENTIALS = [
+  'M.S. Data Analytics - Data Science — Western Governors University (in progress, expected Nov 2028)',
   'B.S. Computer Science — Colorado Technical University (2026)',
   'Certified Scrum Master, Product Owner & Developer (CSM, CSPO, CSD) — Scrum Alliance',
   'Digital Marketing Immersion — Thinkful',
@@ -152,11 +169,12 @@ export default function ResumePage() {
         <section>
           <SectionHeading>Summary</SectionHeading>
           <p className="text-sm leading-relaxed text-text-muted print:text-black">
-            Engineering leader who never stopped shipping. Primary author of four production
-            backend systems - regulated compliance workflows, payment and screening pipelines,
-            multi-tenant realtime services - built and maintained over four years at the same
-            company while progressing from a non-technical marketing role to CTO, fully remote
-            the entire time. A high-ownership IC first - system design, data modeling, and API
+            Engineering leader who never stopped shipping. Primary author of six production
+            backend systems - an AI operations agent whose every change waits for human approval,
+            an AI-assisted support platform, regulated compliance workflows, payment and screening
+            pipelines, multi-tenant realtime services - built over five years at the same company
+            while progressing from a non-technical marketing role to CTO, fully remote the entire
+            time. A high-ownership IC first - system design, data modeling, and API
             architecture from schema to production - while managing a developer, directing an
             outsourced vendor team, and still shipping production code every week.
           </p>
@@ -195,6 +213,20 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <Rule />
+
+        {/* Education */}
+        <section className="break-inside-avoid">
+          <SectionHeading>Education &amp; Certifications</SectionHeading>
+          <ul className="space-y-1">
+            {CREDENTIALS.map((c) => (
+              <li key={c} className="text-sm text-text-muted print:text-black">
+                {c}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <Rule />
@@ -243,20 +275,6 @@ export default function ResumePage() {
               </div>
             ))}
           </dl>
-        </section>
-
-        <Rule />
-
-        {/* Education */}
-        <section className="break-inside-avoid">
-          <SectionHeading>Education &amp; Certifications</SectionHeading>
-          <ul className="space-y-1">
-            {CREDENTIALS.map((c) => (
-              <li key={c} className="text-sm text-text-muted print:text-black">
-                {c}
-              </li>
-            ))}
-          </ul>
         </section>
       </article>
     </div>

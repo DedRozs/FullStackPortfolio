@@ -151,7 +151,7 @@ h1 {
 /* ---- skills ---- */
 .skills-grid {
     display: grid;
-    grid-template-columns: 105px 1fr;
+    grid-template-columns: 122px 1fr;
     gap: 4px 10px;
 }
 
@@ -203,13 +203,14 @@ section { margin-bottom: 0; }
 <section>
     <p class="section-label">Summary</p>
     <p class="summary">
-        Engineering leader who never stopped shipping. Primary author of four production
-        backend systems - regulated compliance workflows, payment and screening pipelines,
-        multi-tenant realtime services - built and maintained over four years at the same
-        company while progressing from a non-technical marketing role to CTO, fully remote
-        the entire time. A high-ownership IC first - system design, data modeling, and API
-        architecture from schema to production - while managing a developer, directing an
-        outsourced vendor team, and still shipping production code every week.
+        Engineering leader who never stopped shipping. Primary author of six production
+        backend systems - an AI operations agent whose every change waits for human approval,
+        an AI-assisted support platform, regulated compliance workflows, payment and screening
+        pipelines, multi-tenant realtime services - built over five years at the same company
+        while progressing from a non-technical marketing role to CTO, fully remote the entire
+        time. A high-ownership IC first - system design, data modeling, and API architecture
+        from schema to production - while managing a developer, directing an outsourced vendor
+        team, and still shipping production code every week.
     </p>
 </section>
 
@@ -222,10 +223,12 @@ section { margin-bottom: 0; }
             <span class="role-period">Jan 2026 &ndash; Present</span>
         </div>
         <ul class="bullets">
-            <li>Own architecture, scalability and security across the platform, and set technical direction for all engineering work.</li>
+            <li>Built SID, a production AI operations agent on the Anthropic Claude API that staff use from the support tool and Slack: answers questions from live data through verified queries, and drafts data changes as change sets a second person approves before they apply, with undo, rate limits and per-request cost tracking (144 of 144 commits; 1,000+ tests).</li>
+            <li>Replacing the CRM-based support desk: imported case history, Gmail push intake, SendGrid replies written back during cutover, and AI reply drafts grounded in help-center content, capped at $0.50 each and tuned on staff ratings.</li>
+            <li>Designed the partner platform API: service-account JWTs, per-credential route limits, a gateway that checks object IDs in request bodies, not just paths, and a partner docs portal (565 tests).</li>
+            <li>Built team registration payments for a partner launch: fees, refunds, and payment plans with autopay installments (97 tests).</li>
             <li>Provide engineering oversight of the outsourced vendor team maintaining the core platform: audited their codebase and produced a cost-engineering assessment that sized each remediation and reclassified a misdiagnosed infrastructure issue.</li>
             <li>Authored a technical proposal analysing four independent authentication systems across roughly 350 routes; accepted and implemented.</li>
-            <li>Remain the highest-output individual contributor on the team - authored commit volume has increased every year since 2022, with 2026 the highest to date.</li>
         </ul>
     </div>
 
@@ -265,10 +268,34 @@ section { margin-bottom: 0; }
 </section>
 
 <section class="section-gap">
+    <p class="section-label">Education &amp; Certifications</p>
+    <ul class="credentials">
+        <li>M.S. Data Analytics - Data Science &mdash; Western Governors University (in progress, expected Nov 2028)</li>
+        <li>B.S. Computer Science &mdash; Colorado Technical University (2026)</li>
+        <li>Certified Scrum Master, Product Owner &amp; Developer (CSM, CSPO, CSD) &mdash; Scrum Alliance</li>
+        <li>Digital Marketing Immersion &mdash; Thinkful</li>
+    </ul>
+</section>
+
+<section class="section-gap" style="page-break-before: always;">
     <p class="section-label">Selected Production Systems</p>
     <p class="note">
         Closed source. Client, vendor and partner identities withheld; architecture and personal contribution described in full.
     </p>
+
+    <div class="system">
+        <div class="system-name">SID: AI Operations Agent</div>
+        <div class="system-scope">Sole author &middot; 144 of 144 commits &middot; live since Oct 2026</div>
+        <p class="system-summary">Staff ask questions and request changes from the support tool or Slack. Reads go through verified queries; writes become change sets that a second person approves, apply as one unit, and can be undone. Cost tracked per request; daily audits flag schedule conflicts and roster problems.</p>
+        <div class="system-stack">Python &middot; Django &middot; Claude API &middot; Slack &middot; MySQL</div>
+    </div>
+
+    <div class="system">
+        <div class="system-name">AI-Assisted Support Platform</div>
+        <div class="system-scope">Sole author &middot; replacing the CRM-based support desk &middot; phase 1 live Nov 2026</div>
+        <p class="system-summary">Case inbox built on a local copy of the old system's history, with Gmail push intake and SendGrid replies written back during the cutover. Reply drafts are grounded in help-center content and a rules playbook, capped per draft, and staff ratings feed the rules.</p>
+        <div class="system-stack">Django &middot; Claude API &middot; Gmail API &middot; SendGrid</div>
+    </div>
 
     <div class="system">
         <div class="system-name">Age Verification &amp; Compliance Platform</div>
@@ -287,7 +314,7 @@ section { margin-bottom: 0; }
     <div class="system">
         <div class="system-name">Multi-Tenant Recruiting CRM (backend)</div>
         <div class="system-scope">Backend architect &middot; 88% of 156 commits &middot; 600+ tenants</div>
-        <p class="system-summary">Collaborative boards with realtime updates streamed to every connected teammate. Tenant isolation enforced at the query layer: every endpoint scopes through the ownership chain rather than trusting a request parameter, and every viewset defaults to an empty queryset so a missing scope leaks nothing.</p>
+        <p class="system-summary">Collaborative boards with realtime updates for every teammate. Tenant isolation at the query layer: endpoints scope through the ownership chain, never a request parameter, and every viewset defaults to an empty queryset so a missing scope leaks nothing.</p>
         <div class="system-stack">Django &middot; Channels &middot; Redis &middot; ASGI &middot; WebSockets</div>
     </div>
 
@@ -312,23 +339,17 @@ section { margin-bottom: 0; }
         <span class="skill-list">MySQL &middot; Redis &middot; WebSockets (ASGI) &middot; Background task queues &middot; pgvector</span>
 
         <span class="skill-area">Cloud &amp; Delivery</span>
-        <span class="skill-list">Google Cloud &middot; AWS &middot; Docker &middot; CI/CD &middot; GitHub Actions</span>
+        <span class="skill-list">AWS &middot; Kubernetes &middot; Argo CD &middot; Tekton &middot; Google Cloud &middot; Docker &middot; CI/CD &middot; GitHub Actions</span>
 
-        <span class="skill-area">AI Integration</span>
-        <span class="skill-list">Anthropic API &middot; OpenAI API &middot; Embeddings &amp; retrieval</span>
+        <span class="skill-area">AI Engineering</span>
+        <span class="skill-list">Anthropic Claude API &middot; Agents with tool use and human approval &middot; Prompt caching &middot; LLM cost controls &middot; Evaluation sets &middot; OpenAI API &middot; Embeddings &amp; retrieval</span>
+
+        <span class="skill-area">Integrations</span>
+        <span class="skill-list">Square payments &middot; Slack &middot; Gmail API &middot; SendGrid &middot; Salesforce API</span>
 
         <span class="skill-area">Leadership</span>
         <span class="skill-list">Architecture review &middot; Vendor oversight &middot; Mentoring &middot; Technical writing</span>
     </div>
-</section>
-
-<section class="section-gap">
-    <p class="section-label">Education &amp; Certifications</p>
-    <ul class="credentials">
-        <li>B.S. Computer Science &mdash; Colorado Technical University (2026)</li>
-        <li>Certified Scrum Master, Product Owner &amp; Developer (CSM, CSPO, CSD) &mdash; Scrum Alliance</li>
-        <li>Digital Marketing Immersion &mdash; Thinkful</li>
-    </ul>
 </section>
 
 </body>
